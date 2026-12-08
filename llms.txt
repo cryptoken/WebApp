@@ -1,0 +1,42 @@
+# Ken Yargicoglu — Cloud AI Engineer
+
+> Enterprise Microsoft 365, Azure, and production AI agent engineering. Based in Chicago, IL (open to remote US roles).
+
+- Website: https://yargic.cloud/
+- Email: ken@yargic.cloud
+- GitHub: https://github.yargic.cloud
+- Location: Chicago, IL, United States (Remote)
+
+## Summary
+
+Cloud AI Engineer with 8+ years building and operating enterprise Microsoft 365 and Azure environments (Entra ID, Intune, SharePoint, Exchange, and Microsoft Graph). Focused on designing and shipping governed, production AI agent workflows and internal tools on Claude, Copilot Studio, Power Automate, and Azure AI Foundry.
+
+## Certifications
+
+- Microsoft Certified: Azure Solutions Architect Expert (AZ-305)
+- Microsoft Certified: Azure AI Engineer Associate (AI-102)
+- Microsoft Certified: Azure Administrator Associate (AZ-104)
+
+## Core Stack
+
+- **AI Systems:** Claude, Copilot Studio, Copilot Cowork, Power Automate, Azure AI Foundry, Microsoft Decision-1.1, Model Context Protocol (MCP), Multi-Agent Orchestration, Ollama, Whisper
+- **Microsoft 365:** Entra ID, Intune, SharePoint, Exchange, Microsoft Graph API, Tenant Migrations
+- **Azure:** Azure Container Apps, Bicep, ARM Templates, Logic Apps, Managed Identity, PostgreSQL, Azure Functions, Azure Storage, Key Vault, Azure AI Foundry
+
+## Selected Projects
+
+### Shared-Mailbox Triage with Payment-Change Guardrails on Azure
+A Logic App sends each help@ email to Microsoft Decision-1.1 in Azure AI Foundry, which answers four closed questions with probabilities and routes confident messages to IT, HR, Ops, or Finance. Anything uncertain—or any request to change bank details—routes to a human reviewer, and the workflow fails closed. Deployed from a single ARM template using Managed Identity with zero stored API keys.
+- Demo video: https://videoblob21.blob.core.windows.net/yargiccloudvideos/demo-m365-email-triage-decision-11.mp4
+
+### Company Skills Portal
+Internal AI skill-sharing portal backend built with SharePoint Lists, Power Automate, and a delegated Microsoft Graph app registration (zero stored secrets), paired with an end-to-end Claude publishing and approval workflow.
+
+### P&L Recalculation Automation
+Production workflow automating recurring P&L recalculations and reconciliation, saving ~18 hours per month in manual finance operations.
+
+### AgentGate
+AI agent firewall prototype for inspecting, classifying, and gating agent tool calls and inbox workflows before execution.
+
+### Multi-Agent Content Pipeline
+Three-agent pipeline on Claude using Firecrawl tool-use, SQLite topic memory, and Jinja templates.

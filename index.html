@@ -4,22 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ken Yargicoglu — Cloud AI Engineer | yargic.cloud</title>
-  <meta name="description" content="Ken Yargicoglu — Cloud AI Engineer with 8+ years in Microsoft 365 and Azure (Entra ID, Intune, SharePoint, Exchange, Microsoft Graph). Building agent workflows with Claude, Copilot Studio, Power Automate, and Azure AI Foundry. AZ-104, AZ-305, AI-102 certified." />
+  <meta name="description" content="Ken Yargicoglu — Cloud AI Engineer (AZ-104, AZ-305, AI-102). 8+ yrs in M365 &amp; Azure, shipping AI agents on Claude, Copilot Studio, and Azure AI Foundry." />
   <meta name="author" content="Ken Yargicoglu" />
+  <meta name="theme-color" content="#070b14" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://yargic.cloud/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yargic.cloud/" />
   <meta property="og:title" content="Ken Yargicoglu — Cloud AI Engineer · M365 · Azure · AI Agents" />
-  <meta property="og:description" content="Cloud AI Engineer with 8+ years in Microsoft 365 and Azure, building agent workflows and internal tools with Claude, Copilot Studio, Power Automate, and Azure AI Foundry." />
+  <meta property="og:description" content="Cloud AI Engineer (AZ-104, AZ-305, AI-102) with 8+ years in Microsoft 365 and Azure, shipping agent workflows on Claude, Copilot Studio, Power Automate, and Azure AI Foundry." />
+  <meta property="og:image" content="https://yargic.cloud/og-image.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="538" />
+  <meta property="og:image:alt" content="Ken Yargicoglu — Cloud AI Engineer · Microsoft 365, Azure, and AI Agents" />
   <meta property="og:site_name" content="yargic.cloud" />
 
-  <!-- Twitter -->
+  <!-- Twitter / X / Slack / Teams -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ken Yargicoglu — Cloud AI Engineer · M365 · Azure · AI Agents" />
-  <meta name="twitter:description" content="Cloud AI Engineer with 8+ years in Microsoft 365 and Azure, building agent workflows with Claude, Copilot Studio, Power Automate, and Azure AI Foundry." />
+  <meta name="twitter:description" content="Cloud AI Engineer (AZ-104, AZ-305, AI-102) with 8+ years in M365 and Azure, shipping agent workflows on Claude, Copilot Studio, and Azure AI Foundry." />
+  <meta name="twitter:image" content="https://yargic.cloud/og-image.png" />
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
@@ -31,16 +38,80 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ken Yargicoglu",
-    "url": "https://yargic.cloud/",
-    "email": "mailto:ken@yargic.cloud",
-    "jobTitle": "Cloud AI Engineer",
-    "knowsAbout": ["Microsoft 365", "Azure", "Azure AI Foundry", "Azure Container Apps", "Bicep", "PostgreSQL", "AI Agents", "Claude", "Copilot Studio", "Power Automate", "Ollama", "Whisper", "Intune", "SharePoint", "Exchange", "Entra"],
-    "hasCredential": [
-      {"@type": "EducationalOccupationalCredential", "name": "AZ-104"},
-      {"@type": "EducationalOccupationalCredential", "name": "AZ-305"},
-      {"@type": "EducationalOccupationalCredential", "name": "AI-102"}
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://yargic.cloud/#person",
+        "name": "Ken Yargicoglu",
+        "url": "https://yargic.cloud/",
+        "email": "mailto:ken@yargic.cloud",
+        "jobTitle": "Cloud AI Engineer",
+        "description": "Cloud AI Engineer with 8+ years in Microsoft 365 and Azure, building production AI agent workflows and internal tools with Claude, Copilot Studio, Power Automate, and Azure AI Foundry.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chicago",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://github.yargic.cloud"
+        ],
+        "knowsAbout": [
+          "Microsoft 365",
+          "Azure",
+          "Azure AI Foundry",
+          "Azure Container Apps",
+          "Azure Logic Apps",
+          "Bicep",
+          "ARM Templates",
+          "Managed Identity",
+          "PostgreSQL",
+          "AI Agents",
+          "Enterprise AI Governance",
+          "Model Context Protocol (MCP)",
+          "Claude",
+          "Copilot Studio",
+          "Copilot Cowork",
+          "Power Automate",
+          "Microsoft Graph",
+          "Entra ID",
+          "Intune",
+          "SharePoint",
+          "Exchange",
+          "Ollama",
+          "Whisper"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Microsoft" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Microsoft Certified: Azure AI Engineer Associate (AI-102)",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Microsoft" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Microsoft" }
+          }
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Shared-Mailbox Triage with Payment-Change Guardrails on Azure",
+        "description": "A Logic App sends each help@ email to Microsoft Decision-1.1 in Azure AI Foundry, which answers four closed questions with probabilities and routes confident messages to IT, HR, Ops, or Finance. Uncertain or bank-change requests fail closed to a human reviewer. Deployed from a single ARM template with Managed Identity and no stored API keys.",
+        "contentUrl": "https://videoblob21.blob.core.windows.net/yargiccloudvideos/demo-m365-email-triage-decision-11.mp4",
+        "thumbnailUrl": "https://yargic.cloud/og-image.png",
+        "uploadDate": "2026-12-07",
+        "duration": "PT1M22S",
+        "author": { "@id": "https://yargic.cloud/#person" }
+      }
     ]
   }
   </script>
