@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>yargic.cloud</title>
-  <meta name="description" content="Ken Yargicoglu — cloud engineer working at the intersection of Microsoft 365, Azure, and AI agents. Eight years deep in M365 (Intune, SharePoint, Exchange, Entra). Building agent workflows on Claude and Copilot Studio. AZ-104, AZ-305, AI-102 certified." />
+  <title>Ken Yargicoglu — Cloud AI Engineer | yargic.cloud</title>
+  <meta name="description" content="Ken Yargicoglu — Cloud AI Engineer with 8+ years in Microsoft 365 and Azure (Entra ID, Intune, SharePoint, Exchange, Microsoft Graph). Building agent workflows with Claude, Copilot Studio, Power Automate, and Azure AI Foundry. AZ-104, AZ-305, AI-102 certified." />
   <meta name="author" content="Ken Yargicoglu" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://yargic.cloud/" />
@@ -12,20 +12,20 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yargic.cloud/" />
-  <meta property="og:title" content="Ken Yargicoglu — Cloud Engineer · M365 · Azure · AI Agents" />
-  <meta property="og:description" content="Cloud engineer working where Microsoft 365, Azure, and modern AI meet. Building agent systems on Claude, Copilot Studio, and a local-LLM home lab." />
+  <meta property="og:title" content="Ken Yargicoglu — Cloud AI Engineer · M365 · Azure · AI Agents" />
+  <meta property="og:description" content="Cloud AI Engineer with 8+ years in Microsoft 365 and Azure, building agent workflows and internal tools with Claude, Copilot Studio, Power Automate, and Azure AI Foundry." />
   <meta property="og:site_name" content="yargic.cloud" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ken Yargicoglu — Cloud Engineer · M365 · Azure · AI Agents" />
-  <meta name="twitter:description" content="Cloud engineer working where Microsoft 365, Azure, and modern AI meet." />
+  <meta name="twitter:title" content="Ken Yargicoglu — Cloud AI Engineer · M365 · Azure · AI Agents" />
+  <meta name="twitter:description" content="Cloud AI Engineer with 8+ years in Microsoft 365 and Azure, building agent workflows with Claude, Copilot Studio, Power Automate, and Azure AI Foundry." />
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- JSON-LD structured data -->
   <script type="application/ld+json">
@@ -35,8 +35,8 @@
     "name": "Ken Yargicoglu",
     "url": "https://yargic.cloud/",
     "email": "mailto:ken@yargic.cloud",
-    "jobTitle": "Cloud Engineer",
-    "knowsAbout": ["Microsoft 365", "Azure", "AI Agents", "Claude", "Copilot Studio", "Ollama", "Whisper", "Intune", "SharePoint", "Exchange", "Entra"],
+    "jobTitle": "Cloud AI Engineer",
+    "knowsAbout": ["Microsoft 365", "Azure", "Azure AI Foundry", "Azure Container Apps", "Bicep", "PostgreSQL", "AI Agents", "Claude", "Copilot Studio", "Power Automate", "Ollama", "Whisper", "Intune", "SharePoint", "Exchange", "Entra"],
     "hasCredential": [
       {"@type": "EducationalOccupationalCredential", "name": "AZ-104"},
       {"@type": "EducationalOccupationalCredential", "name": "AZ-305"},
@@ -44,675 +44,1195 @@
     ]
   }
   </script>
+
   <style>
     :root {
-      --bg: #0d0c08;
-      --panel: #16140e;
-      --panel-hi: #1c1a13;
-      --border: #2a261c;
-      --ink: #f3ede0;
-      --ink-dim: #cdc6b6;
-      --muted: #8a8273;
-      --accent: #ff6a3d;
-      --ok: #62d4a8;
-      --warn: #f7c948;
-      --fail: #ef6b5b;
-      --blue: #7aa9ff;
-      --violet: #b794f6;
+      --bg: #070b14;
+      --surface: #0d1424;
+      --surface-2: #131d33;
+      --border: #1b2842;
+      --border-hi: #2d4269;
+      --ink: #f4f7fb;
+      --ink-dim: #9aa8c2;
+      --muted: #62728f;
+      --accent: #38bdf8;
+      --accent-2: #60a5fa;
+      --accent-ice: #bae6fd;
+      --accent-solid: #0ea5e9;
+      --accent-ink: #041928;
+      --ok: #34d399;
+      --warn: #fbbf24;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
       min-height: 100vh;
-      position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    ::selection { background: var(--accent); color: #1a0d04; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .serif { font-family: 'Fraunces', serif; font-weight: 400; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
     a { color: inherit; text-decoration: none; }
 
-    .page-grad, .page-grain {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    }
-    .page-grad {
-      background:
-        radial-gradient(60% 50% at 80% -10%, #ff6a3d22 0%, transparent 60%),
-        radial-gradient(50% 40% at 0% 10%, #b794f611 0%, transparent 60%);
-    }
-    .page-grain {
-      opacity: 0.07; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    }
-    main { position: relative; z-index: 1; }
-
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; color: var(--muted);
-      letter-spacing: 1.5px; text-transform: uppercase;
+    /* Fixed full-viewport 3D canvas behind the page */
+    #cloud-3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    .dot {
-      display: inline-block; border-radius: 50%;
-      width: 8px; height: 8px; background: var(--ok);
-      box-shadow: 0 0 14px var(--ok);
+    /* Subtle architectural blueprint grid behind hero only */
+    .hero-bg {
+      position: relative;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      background-position: center top;
     }
-    .dot.no-glow { box-shadow: none; }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, transparent 25%, rgba(7, 11, 20, 0.85) 82%);
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
 
     /* ---------- NAV ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
     nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 22px 56px; border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    nav .left { display: flex; align-items: center; gap: 12px; }
-    nav .right { display: flex; align-items: center; gap: 24px; }
-    .op-pill {
-      margin-left: 8px; padding: 3px 8px 3px 6px;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #62d4a814; border: 1px solid #62d4a833; border-radius: 99px;
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
     }
-    .op-pill .dot { width: 6px; height: 6px; }
-    .op-pill .mono { color: var(--ok); font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
-    .nav-link { color: var(--ink-dim); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-    .search-box {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 8px 6px 12px;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    .brand span {
+      color: var(--accent);
     }
-    .search-box .key {
-      padding: 2px 6px; background: var(--panel-hi);
-      border: 1px solid var(--border); border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
     }
+    .nav-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-dim);
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--accent); }
 
-    /* ---------- HERO ---------- */
+    /* ---------- HERO WITH CENTER 3D GRAPHIC ---------- */
     .hero {
-      padding: 88px 56px 72px;
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: end;
+      padding: 56px 0 72px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
     }
     .hero h1 {
       margin: 0;
-      font-family: 'Fraunces', serif; font-weight: 400;
-      font-size: 124px; line-height: 0.92; letter-spacing: -2.5px; color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
     }
-    .hero h1 .italic { font-style: italic; }
-    .hero h1 .quiet { color: var(--accent); font-style: italic; }
-    .hero h1 .underline-wrap { position: relative; display: inline-block; }
-    .hero h1 .underline-wrap svg {
-      position: absolute; left: -6px; right: -6px; bottom: -2px;
-      width: calc(100% + 12px); height: 14px;
+    .hero h1 .outline {
+      display: block;
+      font-size: clamp(1.1rem, 1.9vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-top: 12px;
+      color: var(--ink-dim);
     }
-    .hero .intro {
-      margin-top: 36px; max-width: 580px;
-      font-size: 18px; line-height: 1.55; color: var(--ink-dim);
+
+    /* Interactive 3D Centerpiece Stage (pointer-capture window for fixed canvas) */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      height: 360px;
+      margin: 12px auto 8px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
     }
-    .hero .intro strong { color: var(--ink); font-weight: 600; }
-    .hero .intro .accent-ink { color: var(--ink); }
-    .cert-row { margin-top: 22px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .cert {
-      padding: 4px 10px; background: var(--panel-hi);
-      border: 1px solid var(--border); border-radius: 99px;
-      display: inline-flex; align-items: center; gap: 6px;
+    .stage-wrap:active { cursor: grabbing; }
+    .stage-caption {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease;
     }
-    .cert .dot { width: 5px; height: 5px; box-shadow: none; }
-    .cert .mono { color: var(--ink-dim); font-size: 11px; letter-spacing: 0.5px; }
-    .cert.accent { background: #ff6a3d14; border-color: #ff6a3d55; }
-    .cert.accent .dot { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    .cert.accent .mono { color: var(--accent); }
-    .cta-row { margin-top: 32px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .hero-intro {
+      margin: 12px auto 0;
+      max-width: 640px;
+      font-size: 17px;
+      line-height: 1.68;
+      color: var(--ink-dim);
+    }
+    .hero-intro strong { color: var(--ink); font-weight: 700; }
+
+    .hero-meta {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cert-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--ink);
+    }
+    .cert-chip.accent {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent-ice);
+    }
+    .meta-sep {
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+
+    .cta-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .btn-primary {
-      padding: 12px 20px; background: var(--accent); color: #1a0d04;
-      border-radius: 8px; font-weight: 600; font-size: 14px;
-      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-ice);
+      transform: translateY(-1px);
     }
     .btn-secondary {
-      padding: 12px 20px; background: transparent; color: var(--ink);
-      border: 1px solid var(--border); border-radius: 8px; font-weight: 500; font-size: 14px;
-      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 500;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
     }
-    .cta-row .hint { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-left: 8px; }
-    .cta-row .hint .key {
-      color: var(--ink); padding: 2px 6px; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 4px;
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      transform: translateY(-1px);
     }
 
-    /* status panel in hero */
-    .hero-status {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 22px; margin-bottom: 10px;
+    /* ---------- SECTIONS ---------- */
+    .section {
+      padding: 76px 0;
+      border-top: 1px solid var(--border);
     }
-    .hero-status .head {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
     }
-    .hero-status .head .mono { color: var(--ok); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-    .stat-cell {
-      padding: 12px 14px; background: var(--panel-hi);
-      border: 1px solid var(--border); border-radius: 8px;
+    .section-head h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.05;
     }
-    .stat-cell .mono { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
-    .stat-cell .val {
-      font-family: 'Fraunces', serif; font-size: 28px; margin-top: 2px; letter-spacing: -0.5px;
+    .section-head .sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
     }
-    .console {
-      padding: 14px; background: #0a0905; border: 1px solid var(--border);
-      border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7;
-    }
-    .console .row { color: var(--ink-dim); }
-    .console .row.head-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .console .row.head-row .lbl { color: var(--muted); }
-    .console .ok { color: var(--ok); }
-    .console .blue { color: var(--blue); }
-    .console .muted { color: var(--muted); }
-    .console .ink { color: var(--ink); }
-    .console .caret {
-      display: inline-block; width: 8px; height: 12px; background: var(--blue);
-      margin-left: 4px; vertical-align: middle; animation: blink 1s steps(2) infinite;
-    }
-    @keyframes blink { 0%,50% { opacity: 1; } 50.1%,100% { opacity: 0; } }
-
-    /* ---------- SECTION TITLE ---------- */
-    .section { position: relative; padding: 0 56px 80px; }
-    .section-title { display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
-    .section-title .num { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-    .section-title h2 {
-      margin: 0; font-family: 'Fraunces', serif; font-weight: 400;
-      font-size: 40px; line-height: 1; color: var(--ink); letter-spacing: -0.5px;
-    }
-    .section-title .sub { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
 
     /* ---------- SKILLS ---------- */
-    .skills-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
-    .skill {
-      padding: 22px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; display: flex; flex-direction: column;
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
-    .skill.featured {
-      padding: 24px;
-      background: linear-gradient(135deg, var(--panel) 0%, #1c1408 100%);
-      border-color: #ff6a3d55; position: relative; overflow: hidden;
+    .skill-card {
+      background: rgba(13, 20, 36, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
     }
-    .skill.featured .glow {
-      position: absolute; right: -30px; top: -30px; width: 140px; height: 140px;
-      background: radial-gradient(circle, #ff6a3d33 0%, transparent 70%);
-      border-radius: 50%; pointer-events: none;
+    .skill-card:hover { border-color: var(--border-hi); }
+    .skill-card.primary {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(16, 27, 51, 0.84) 0%, rgba(13, 20, 36, 0.8) 100%);
     }
-    .skill .title { font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); line-height: 1; margin-bottom: 4px; letter-spacing: -0.3px; }
-    .skill.featured .title { font-size: 32px; margin-bottom: 6px; }
-    .skill .sub {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
-      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;
+    .skill-card .index {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
     }
-    .skill .desc { color: var(--ink-dim); font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
-    .skill .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; position: relative; }
-    .skill .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      padding: 4px 9px; background: var(--panel-hi); border-radius: 4px; color: var(--ink-dim);
+    .skill-card h3 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .skill.featured .tag {
-      background: #1a130a; border: 1px solid #ff6a3d33; color: var(--ink);
+    .skill-card .desc {
+      margin: 8px 0 20px;
+      font-size: 14px;
+      color: var(--ink-dim);
+      line-height: 1.55;
     }
-    .skill .focus-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; position: relative; }
-    .skill .focus-row .mono { color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; }
-    .skill .focus-row .dot { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-
-    /* ---------- SERVICES TABLE ---------- */
-    .services {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .services .row {
-      display: grid; grid-template-columns: 280px 1fr 100px 110px 60px;
-      padding: 20px 22px; border-bottom: 1px solid var(--border);
-      align-items: center; gap: 18px;
+    .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-dim);
     }
-    .services .row:last-child { border-bottom: none; }
-    .services .row.head {
-      padding: 12px 22px; background: var(--panel-hi);
+    .skill-card.primary .tag {
+      color: var(--ink);
+      border-color: var(--border-hi);
     }
-    .services .endpoint .name {
-      font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); line-height: 1;
-    }
-    .services .endpoint .desc { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-    .services .avail { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-dim); text-align: right; }
-    .services .status { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
-    .services .status .dot { width: 7px; height: 7px; }
-    .services .arrow { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 16px; text-align: right; }
-    .spark { display: flex; gap: 2px; height: 22px; align-items: stretch; }
-    .spark > div { flex: 1; border-radius: 1px; opacity: 0.9; }
 
     /* ---------- PROJECTS ---------- */
-    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .project {
-      padding: 22px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; display: flex; flex-direction: column; gap: 10px;
-      position: relative; transition: border-color .2s;
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
-    .project.featured {
-      background: linear-gradient(135deg, var(--panel) 0%, #1c1408 100%);
-      border-color: #ff6a3d55;
+    .project-card {
+      background: rgba(13, 20, 36, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .project .head { display: flex; align-items: flex-start; justify-content: space-between; }
-    .project .head .name-wrap { display: flex; align-items: center; gap: 10px; }
-    .project .head .name-wrap .dot { width: 6px; height: 6px; }
-    .project .name { font-family: 'Fraunces', serif; font-size: 26px; color: var(--ink); line-height: 1; letter-spacing: -0.5px; }
-    .project .status-pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted);
-      padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px;
-      text-transform: uppercase; letter-spacing: 1px;
+    .project-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-2px);
     }
-    .project .desc { color: var(--ink-dim); font-size: 14px; line-height: 1.5; flex: 1; }
-    .project .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
-    .project .stack .pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px;
-      padding: 2px 7px; background: var(--panel-hi); border-radius: 3px; color: var(--muted);
+    .project-card.featured {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(16, 27, 51, 0.84) 0%, rgba(13, 20, 36, 0.8) 100%);
     }
-    .project .stack .repo {
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-left: auto;
+    .project-card.span-2 {
+      grid-column: 1 / -1;
+    }
+    .featured-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .featured-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .project-video {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #04070e;
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .project-video video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #04070e;
+    }
+    .project-name {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 19px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .project-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-dim);
+      flex: 1;
+    }
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .project-stack .pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-dim);
     }
 
-    /* ---------- VIDEOS ---------- */
-    .videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    /* ---------- VIDEOS (ready for self-hosted demos) ---------- */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
     .video-card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .video-frame { aspect-ratio: 16 / 9; width: 100%; }
-    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #04070e;
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .video-meta { padding: 18px 22px; }
+    .video-meta .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .video-meta .desc {
+      font-size: 14px;
+      color: var(--ink-dim);
+      line-height: 1.5;
+    }
 
-    /* ---------- INCIDENT LOG / NOW ---------- */
-    .split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; }
-    .incident-row {
-      display: grid; grid-template-columns: 120px 1fr 80px 80px 20px;
-      padding: 20px 0; border-bottom: 1px solid var(--border); align-items: center; gap: 16px;
+    /* ---------- NOW ---------- */
+    .now-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
-    .incident-row:first-child { border-top: 1px solid var(--border); }
-    .incident-row .date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-    .incident-row .title-wrap { display: flex; align-items: center; gap: 12px; }
-    .incident-row .title-wrap .dot { width: 6px; height: 6px; box-shadow: none; }
-    .incident-row .title-text {
-      font-family: 'Fraunces', serif; font-size: 22px; color: var(--ink);
-      line-height: 1.2; letter-spacing: -0.3px;
+    .now-item {
+      background: rgba(13, 20, 36, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
     }
-    .incident-row .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
-      padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px;
-      text-align: center; text-transform: uppercase; letter-spacing: 1px;
+    .now-key {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
-    .incident-row .read { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); text-align: right; }
-    .incident-row .arrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); text-align: right; }
-
-    .now-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .now-card .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .now-card .head .place { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-    .now-row {
-      padding: 14px 0; border-top: 1px solid var(--border);
-      display: flex; gap: 14px;
+    .now-val {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-dim);
+      line-height: 1.55;
     }
-    .now-row .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      width: 90px; padding-top: 3px; text-transform: uppercase; letter-spacing: 1px; flex-shrink: 0;
-    }
-    .now-row .body { color: var(--ink-dim); font-size: 14px; line-height: 1.5; }
-
-    /* ---------- JACKIE CHAN CARD ---------- */
-    .jc-card {
-      background: linear-gradient(135deg, var(--panel) 0%, #1a160d 100%);
-      border: 1px solid var(--border); border-radius: 12px; padding: 36px;
-      display: grid; grid-template-columns: 120px 1fr auto; gap: 32px; align-items: center;
-      position: relative; overflow: hidden;
-    }
-    .jc-card .big-quote {
-      position: absolute; right: -40px; top: -40px; font-size: 280px;
-      opacity: 0.04; font-family: 'Fraunces', serif; color: var(--accent); line-height: 1;
-    }
-    .jc-avatar {
-      width: 120px; height: 120px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--warn) 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 60px; position: relative; box-shadow: 0 0 40px #ff6a3d44;
-    }
-    .jc-quote {
-      font-family: 'Fraunces', serif; font-size: 32px; line-height: 1.25; color: var(--ink);
-      font-style: italic; letter-spacing: -0.3px;
-    }
-    .jc-meta { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
-    .jc-meta .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-    .jc-meta .roll { color: var(--accent); }
-    .jc-health { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-    .jc-health .dot { width: 10px; height: 10px; }
-    .jc-health .ok-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ok); letter-spacing: 1px; text-transform: uppercase; }
-    .jc-health .ms { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
 
     /* ---------- FOOTER ---------- */
     footer {
-      position: relative; padding: 40px 56px 48px;
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px;
+      padding: 40px 0 52px;
     }
-    footer .brand .mono { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink); font-weight: 600; }
-    footer .brand .blurb { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 360px; }
-    footer .brand .blurb .ink { color: var(--ink-dim); }
-    footer .col .eyebrow { margin-bottom: 12px; display: block; }
-    footer .col .link { padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-dim); }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .footer-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-dim);
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: var(--accent); }
 
     /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 1100px) {
-      .hero { grid-template-columns: 1fr; gap: 40px; padding: 64px 32px 56px; }
-      .hero h1 { font-size: 88px; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .projects-grid, .videos-grid { grid-template-columns: 1fr 1fr; }
-      .split { grid-template-columns: 1fr; }
-      .section, footer, nav { padding-left: 32px; padding-right: 32px; }
-      .services .row { grid-template-columns: 1fr 1fr; gap: 12px; }
-      .services .row .spark-cell, .services .row .avail, .services .row .arrow { display: none; }
+    @media (max-width: 920px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid, .videos-grid, .now-grid, .featured-split { grid-template-columns: 1fr; }
+      .stage-wrap { height: 330px; }
     }
-    @media (max-width: 680px) {
-      nav { flex-direction: column; gap: 14px; padding: 18px 20px; }
-      nav .right { gap: 14px; flex-wrap: wrap; justify-content: center; }
-      .hero { padding: 40px 20px 40px; }
-      .hero h1 { font-size: 56px; letter-spacing: -1.5px; }
-      .skills-grid, .projects-grid, .videos-grid { grid-template-columns: 1fr; }
-      .section, footer { padding-left: 20px; padding-right: 20px; }
-      .section-title h2 { font-size: 30px; }
-      .jc-card { grid-template-columns: 1fr; padding: 24px; gap: 18px; }
-      .jc-health { align-items: flex-start; }
-      .incident-row { grid-template-columns: 1fr; gap: 6px; }
-      .incident-row .read, .incident-row .arrow, .incident-row .tag { text-align: left; }
-      footer { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      nav { height: auto; padding: 14px 0; flex-direction: column; gap: 10px; }
+      .nav-links { gap: 18px; }
+      .hero { padding: 36px 0 52px; }
+      .stage-wrap { height: 280px; }
+      .section { padding: 56px 0; }
     }
   </style>
 </head>
 <body>
-  <div class="page-grad"></div>
-  <div class="page-grain"></div>
+  <canvas id="cloud-3d" aria-hidden="true"></canvas>
 
-  <main>
-    <!-- ─── NAV ─── -->
-    <nav>
-      <div class="left">
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <circle cx="6" cy="7" r="2.5" fill="#ff6a3d" />
-          <circle cx="14" cy="5" r="1.8" fill="#f3ede0" />
-          <circle cx="17" cy="13" r="2.2" fill="#62d4a8" />
-          <circle cx="9" cy="15" r="1.6" fill="#f3ede0" />
-          <path d="M6 7 L14 5 L17 13 L9 15 Z" fill="none" stroke="#8a8273" stroke-width="0.6" />
-        </svg>
-        <span class="mono" style="font-size:14px; font-weight:600;">yargic.cloud</span>
-        <span class="op-pill">
-          <span class="dot"></span>
-          <span class="mono">operational</span>
-        </span>
-      </div>
-      <div class="right">
-        <a class="nav-link" href="#about">/about</a>
-        <a class="nav-link" href="#projects">/projects</a>
-        <a class="nav-link" href="#now">/now</a>
-        <div class="search-box">
-          <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="7" cy="7" r="5" stroke="#8a8273" stroke-width="1.5" fill="none" />
-            <path d="M11 11 L14 14" stroke="#8a8273" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-          <span class="mono" style="font-size:12px; color: var(--muted);">search & jump</span>
-          <span class="key">⌘ K</span>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#about">yargic<span>.</span>cloud</a>
+        <div class="nav-links">
+          <a class="nav-link" href="#skills">Skills</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#now">Now</a>
+          <a class="nav-link" href="mailto:ken@yargic.cloud">Contact</a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </div>
+  </header>
 
-    <!-- ─── HERO ─── -->
-    <section class="hero" id="about">
-      <div>
-        <div class="eyebrow" style="margin-bottom: 28px;">◇ M365 · Azure · Copilot Studio · AI agents</div>
-        <h1>
-          Microsoft <span class="italic">365</span><br />
-          <span class="quiet">Azure</span><br />
-          <span class="underline-wrap">
-            AI agents.
-            <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M 4 8 Q 60 2, 130 8 T 296 8" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linecap="round" />
-            </svg>
-          </span>
-        </h1>
-        <p class="intro">
-          I'm <strong>Ken Yargicoglu</strong> — a cloud engineer working where Microsoft 365, Azure, and modern AI meet. <span class="accent-ink">Eight years deep</span> in M365: Intune, SharePoint, Exchange, Entra, Fortinet, and the migrations no-one wants to do. Currently building agent systems on Claude, Copilot Studio, and a local-LLM home lab.
-        </p>
-        <div class="cert-row">
-          <span class="cert"><span class="dot no-glow"></span><span class="mono">AZ-104</span></span>
-          <span class="cert"><span class="dot no-glow"></span><span class="mono">AZ-305</span></span>
-          <span class="cert"><span class="dot no-glow"></span><span class="mono">AI-102</span></span>
-          <span class="mono" style="font-size:12px; color: var(--muted);">→ studying</span>
-          <span class="cert accent"><span class="dot"></span><span class="mono">Claude Architect</span></span>
-        </div>
-        <div class="cta-row">
-          <a class="btn-primary" href="#projects">See projects <span>→</span></a>
-          <a class="btn-secondary" href="mailto:ken@yargic.cloud">Get in touch</a>
-        </div>
+  <div class="hero-bg">
+    <section class="hero container" id="about">
+      <div class="hero-kicker">Cloud AI Engineer · Chicago, IL</div>
+      <h1>
+        Ken Yargicoglu
+        <span class="outline">Microsoft 365 · Azure · AI Agents</span>
+      </h1>
+
+      <div class="stage-wrap" id="stage-wrap" aria-label="Interactive 3D cloud mesh graphic — drag to rotate">
+        <div class="stage-caption" id="stage-caption">Drag to orbit · Scroll to explore</div>
       </div>
 
-      <aside class="hero-status">
-        <div class="head">
-          <span class="eyebrow">ken@cloud · live</span>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span class="dot"></span>
-            <span class="mono">all systems ok</span>
-          </div>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-cell">
-            <div class="mono">yrs · M365</div>
-            <div class="val" style="color: var(--ink);">8</div>
-          </div>
-          <div class="stat-cell">
-            <div class="mono">azure certs</div>
-            <div class="val" style="color: var(--ink);">3</div>
-          </div>
-          <div class="stat-cell">
-            <div class="mono">lab nodes</div>
-            <div class="val" style="color: var(--ok);">2</div>
-          </div>
-          <div class="stat-cell">
-            <div class="mono">JC quotes</div>
-            <div class="val" style="color: var(--accent);">∞</div>
-          </div>
-        </div>
-        <div class="console">
-          <div class="row head-row"><span class="lbl">~ now running</span><span class="blue">whisper-pipeline v0.3</span></div>
-          <div class="row"><span class="ok">✓</span> ollama · llama3.1, mistral</div>
-          <div class="row"><span class="ok">✓</span> docker containers up (7)</div>
-          <div class="row"><span class="blue">⠋</span> transcribing <span class="ink">video → markdown</span><span class="caret"></span></div>
-          <div class="row muted">○ agent stack · idle</div>
-        </div>
-      </aside>
+      <p class="hero-intro">
+        I've spent <strong>8+ years</strong> building and running Microsoft 365 and Azure environments (Entra ID, Intune, SharePoint, Exchange, and Microsoft Graph). Today I build agent workflows and internal tools with Claude, Copilot Studio, Power Automate, and Azure AI Foundry.
+      </p>
+
+      <div class="hero-meta">
+        <span class="cert-chip">AZ-104</span>
+        <span class="cert-chip">AZ-305</span>
+        <span class="cert-chip accent">AI-102</span>
+        <span class="meta-sep">·</span>
+        <span class="mono" style="font-size:12px; color: var(--ink-dim);">8+ yrs enterprise cloud</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="#projects">View projects <span>→</span></a>
+        <a class="btn-secondary" href="mailto:ken@yargic.cloud">ken@yargic.cloud</a>
+        <a class="btn-secondary" href="https://github.yargic.cloud" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </section>
+  </div>
 
-    <!-- ─── SKILLS ─── -->
-    <section class="section">
-      <div class="section-title">
-        <span class="num">§ 01</span>
-        <h2>Skills</h2>
-        <span class="sub">// stack · 8 years deep</span>
+  <main class="container">
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <h2>Core Stack</h2>
+        <span class="sub">Enterprise Microsoft cloud &amp; production AI systems</span>
       </div>
 
       <div class="skills-grid">
-        <div class="skill featured">
-          <div class="glow"></div>
-          <div class="focus-row">
-            <span class="dot"></span>
-            <span class="mono">focus</span>
-          </div>
-          <div class="title">AI Systems</div>
-          <div class="desc">Building agent workflows and integrating LLMs into real Microsoft 365 environments.</div>
+        <div class="skill-card primary">
+          <div class="index">01 / PRIMARY FOCUS</div>
+          <h3>AI Systems</h3>
+          <p class="desc">Agent workflows, tool orchestration, and LLM integrations inside real Microsoft 365 environments.</p>
           <div class="tags">
             <span class="tag">Claude</span>
             <span class="tag">Copilot Studio</span>
+            <span class="tag">Copilot Cowork</span>
             <span class="tag">Power Automate</span>
             <span class="tag">Azure AI Foundry</span>
             <span class="tag">MCP</span>
-            <span class="tag">multi-agent</span>
+            <span class="tag">Multi-Agent</span>
             <span class="tag">Ollama</span>
             <span class="tag">Whisper</span>
           </div>
         </div>
 
-        <div class="skill">
-          <div class="title">Microsoft 365</div>
-          <div class="sub">identity, endpoints, mail</div>
+        <div class="skill-card">
+          <div class="index">02 / ENTERPRISE M365</div>
+          <h3>Microsoft 365</h3>
+          <p class="desc">Enterprise identity, endpoint administration, messaging, and Microsoft Graph automation.</p>
           <div class="tags">
+            <span class="tag">Entra ID</span>
             <span class="tag">Intune</span>
             <span class="tag">SharePoint</span>
             <span class="tag">Exchange</span>
-            <span class="tag">Entra</span>
             <span class="tag">Graph API</span>
-            <span class="tag">migrations</span>
+            <span class="tag">Migrations</span>
           </div>
         </div>
-        <div class="skill">
-          <div class="title">Azure</div>
-          <div class="sub">AZ-104 · AZ-305 · AI-102</div>
+
+        <div class="skill-card">
+          <div class="index">03 / CLOUD INFRA</div>
+          <h3>Azure</h3>
+          <p class="desc">Containerized workloads, infrastructure as code, data, and cloud security (AZ-104, AZ-305, AI-102).</p>
           <div class="tags">
+            <span class="tag">Container Apps</span>
+            <span class="tag">Bicep</span>
+            <span class="tag">PostgreSQL</span>
             <span class="tag">Functions</span>
             <span class="tag">Storage</span>
             <span class="tag">Key Vault</span>
-            <span class="tag">Terraform</span>
-            <span class="tag">Cosmos DB</span>
-            <span class="tag">Foundry</span>
+            <span class="tag">AI Foundry</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ─── PROJECTS ─── -->
+    <!-- PROJECTS -->
     <section class="section" id="projects">
-      <div class="section-title">
-        <span class="num">§ 02</span>
-        <h2>Selected projects</h2>
-        <span class="sub">// four, all real</span>
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <span class="sub">Production deployments &amp; active builds</span>
       </div>
+
       <div class="projects-grid">
-        <article class="project featured">
-          <div class="head">
-            <div class="name-wrap"><span class="dot" style="background: var(--accent); box-shadow: 0 0 14px var(--accent);"></span><span class="name">multi-agent-content-pipeline</span></div>
-            <span class="status-pill">shipped · 2026</span>
-          </div>
-          <div class="desc">Five-agent system on Claude — Orchestrator, Trend Scout, Researcher, Writer, Editor. Firecrawl tool-use, SQLite topic memory, Jinja templates.</div>
-          <div class="stack">
-            <span class="pill">claude</span><span class="pill">python</span><span class="pill">firecrawl</span>
-          </div>
-        </article>
-        <article class="project">
-          <div class="head">
-            <div class="name-wrap"><span class="dot" style="background: var(--ok);"></span><span class="name">whisper-transcript-pipeline</span></div>
-            <span class="status-pill">shipped · 2025</span>
-          </div>
-          <div class="desc">Local Whisper pipeline. Drop in a video, get structured markdown. Runs on the home lab, no cloud.</div>
-          <div class="stack">
-            <span class="pill">whisper</span><span class="pill">python</span><span class="pill">ffmpeg</span>
-          </div>
-        </article>
-        <article class="project">
-          <div class="head">
-            <div class="name-wrap"><span class="dot" style="background: var(--ok);"></span><span class="name">local-ai-lab</span></div>
-            <span class="status-pill">active · 2025</span>
-          </div>
-          <div class="desc">Two-PC home setup: Ollama, Docker, multi-model. Where the experiments live.</div>
-          <div class="stack">
-            <span class="pill">ollama</span><span class="pill">docker</span>
+        <article class="project-card featured span-2">
+          <div class="featured-split">
+            <div class="featured-body">
+              <h3 class="project-name">Shared-Mailbox Triage with Payment-Change Guardrails on Azure</h3>
+              <p class="project-desc">A Logic App sends each help@ email to Microsoft Decision-1.1 in Foundry, which answers four closed questions with probabilities and routes confident messages to IT, HR, Ops or Finance. Anything uncertain, or any request to change bank details, goes to a person, and the flow fails closed. It's deployed from a single ARM template with a managed identity and no stored API keys.</p>
+              <div class="project-stack">
+                <span class="pill">azure ai foundry</span>
+                <span class="pill">decision-1.1</span>
+                <span class="pill">logic apps</span>
+                <span class="pill">arm template</span>
+                <span class="pill">managed identity</span>
+              </div>
+            </div>
+            <div class="project-video">
+              <video controls preload="metadata" playsinline controlslist="nodownload">
+                <source src="https://videoblob21.blob.core.windows.net/yargiccloudvideos/demo-m365-email-triage-decision-11.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </article>
-        <article class="project">
-          <div class="head">
-            <div class="name-wrap"><span class="dot" style="background: var(--ok);"></span><span class="name">copilot-eod-reporting-agent</span></div>
-            <span class="status-pill">shipped · 2026</span>
+
+        <article class="project-card">
+          <h3 class="project-name">Company Skills Portal</h3>
+          <p class="project-desc">Internal AI skill-sharing portal backend built with SharePoint Lists, Power Automate, and a delegated Microsoft Graph app registration (zero stored secrets), paired with an end-to-end Claude publishing and approval workflow.</p>
+          <div class="project-stack">
+            <span class="pill">sharepoint</span>
+            <span class="pill">power automate</span>
+            <span class="pill">graph api</span>
+            <span class="pill">claude</span>
+            <span class="pill">m365</span>
           </div>
-          <div class="desc">Copilot Studio + Power Automate agent for a real client workflow: end-of-day reports in, summaries and manager rollup out. Posted to Teams, emailed results, and flagged missing submissions. Sold and deployed inside a client Microsoft 365 tenant.</div>
-          <div class="stack">
-            <span class="pill">copilot studio</span><span class="pill">power automate</span><span class="pill">teams</span><span class="pill">m365</span><span class="pill">production</span>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-name">P&amp;L Recalculation Automation</h3>
+          <p class="project-desc">Production workflow automating recurring P&amp;L recalculations and reconciliation, saving ~18 hours per month in manual finance operations.</p>
+          <div class="project-stack">
+            <span class="pill">automation</span>
+            <span class="pill">finance ops</span>
+            <span class="pill">m365</span>
+            <span class="pill">production</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-name">AgentGate</h3>
+          <p class="project-desc">AI agent firewall prototype for inspecting, classifying, and gating agent tool calls and inbox workflows before execution.</p>
+          <div class="project-stack">
+            <span class="pill">ai security</span>
+            <span class="pill">agents</span>
+            <span class="pill">azure</span>
+            <span class="pill">prototype</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-name">Multi-Agent Content Pipeline</h3>
+          <p class="project-desc">Three-agent pipeline on Claude using Firecrawl tool-use, SQLite topic memory, and Jinja templates.</p>
+          <div class="project-stack">
+            <span class="pill">claude</span>
+            <span class="pill">python</span>
+            <span class="pill">firecrawl</span>
+            <span class="pill">sqlite</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ─── /NOW ─── -->
+    <!-- NOW -->
     <section class="section" id="now">
-      <div class="section-title">
-        <span class="num">§ 03</span>
-        <h2>/now</h2>
+      <div class="section-head">
+        <h2>Now</h2>
+        <span class="sub">Updated Dec 2026 · Chicago, IL</span>
       </div>
-      <div class="now-card" style="max-width: 720px;">
-        <div class="head">
-          <span class="eyebrow">last update · 2 days ago</span>
-          <span class="place">chicago, il</span>
-        </div>
-        <div class="now-row"><span class="tag" style="color: var(--accent);">working on</span><div class="body">Agent workflows on Claude + Copilot Studio.</div></div>
-        <div class="now-row"><span class="tag" style="color: var(--blue);">running</span><div class="body">Local AI home lab — Ollama + Docker + Whisper-to-markdown.</div></div>
-        <div class="now-row"><span class="tag" style="color: var(--ok);">studying</span><div class="body">AI Governance, Evals, Foundry.</div></div>
-        <div class="now-row"><span class="tag" style="color: var(--warn);">watching</span><div class="body">Anything with Jackie Chan in it. The rule never changes.</div></div>
-      </div>
-    </section>
 
-    <!-- ─── JACKIE CHAN CARD ─── -->
-    <section class="section">
-      <div class="jc-card">
-        <div class="big-quote">”</div>
-        <div class="jc-avatar">🥋</div>
-        <div style="position: relative;">
-          <div class="eyebrow" style="margin-bottom: 10px;">§ 04 · jackie chan corner · health-check passed</div>
-          <div class="jc-quote">"Do not let the behavior of others destroy your inner peace."</div>
-          <div class="jc-meta"><span class="mono">— jc</span></div>
+      <div class="now-grid">
+        <div class="now-item">
+          <span class="now-key">Working On</span>
+          <p class="now-val">Production agent workflows on Claude, Copilot Studio, and Microsoft Graph.</p>
         </div>
-        <div class="jc-health">
-          <span class="dot"></span>
-          <span class="ok-label">200 OK</span>
-          <span class="ms">14ms</span>
+        <div class="now-item">
+          <span class="now-key">Running</span>
+          <p class="now-val">Two-node local AI lab running Ollama, Docker, and Whisper-to-markdown pipelines.</p>
+        </div>
+        <div class="now-item">
+          <span class="now-key">Exploring</span>
+          <p class="now-val">AI governance, agent security boundaries, and Azure AI Foundry.</p>
+        </div>
+        <div class="now-item">
+          <span class="now-key">Off The Clock</span>
+          <p class="now-val">Watching anything with Jackie Chan in it. The rule never changes.</p>
         </div>
       </div>
     </section>
-
-    <!-- ─── FOOTER ─── -->
-    <footer>
-      <div class="brand">
-        <span class="mono">yargic.cloud</span>
-        <div class="blurb">Set in Fraunces &amp; JetBrains Mono. No analytics.</div>
-      </div>
-      <div class="col">
-        <span class="eyebrow">Site</span>
-        <a class="link" href="#about">about →</a>
-        <a class="link" href="#projects">projects →</a>
-        <a class="link" href="#now">now →</a>
-      </div>
-      <div class="col">
-        <span class="eyebrow">Find me</span>
-        <a class="link" href="https://github.yargic.cloud" target="_blank" rel="noopener">github →</a>
-        <a class="link" href="mailto:ken@yargic.cloud">email →</a>
-      </div>
-    </footer>
   </main>
 
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">yargic.cloud</div>
+          <div class="footer-note">Static HTML · Zero tracking · Hosted on Azure</div>
+        </div>
+        <div class="footer-links">
+          <a href="#skills">skills</a>
+          <a href="#projects">projects</a>
+          <a href="#now">now</a>
+          <a href="https://github.yargic.cloud" target="_blank" rel="noopener">github ↗</a>
+          <a href="mailto:ken@yargic.cloud">email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // Generate uptime sparklines from seed (matches the design's deterministic pattern)
     (function () {
-      var OK = '#62d4a8', WARN = '#f7c948', FAIL = '#ef6b5b';
-      var cells = 90;
-      document.querySelectorAll('.spark').forEach(function (el) {
-        var sev = el.dataset.sev;
-        var seed = parseFloat(el.dataset.seed);
-        var frag = document.createDocumentFragment();
-        for (var i = 0; i < cells; i++) {
-          var r = (Math.sin(seed * 7.3 + i * 1.9) + 1) / 2;
-          var c = OK;
-          if (sev === 'warn' && i > cells - 8 && r > 0.5) c = WARN;
-          else if (sev === 'fail' && i === cells - 5) c = FAIL;
-          else if (sev === 'fail' && i > cells - 5 && r > 0.5) c = FAIL;
-          else if (r < 0.03) c = WARN;
-          var bar = document.createElement('div');
-          bar.style.background = c;
-          frag.appendChild(bar);
+      const canvas = document.getElementById('cloud-3d');
+      const wrap = document.getElementById('stage-wrap');
+      const caption = document.getElementById('stage-caption');
+      if (!canvas || !wrap) return;
+      const ctx = canvas.getContext('2d');
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let vw = 0, vh = 0, dpr = 1;
+      let heroAnchorY = 320;
+      let heroBaseScale = 110;
+
+      function measure() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Compute the document-space center of the hero stage at scrollY = 0
+        const rect = wrap.getBoundingClientRect();
+        heroAnchorY = rect.top + window.scrollY + rect.height * 0.48;
+        heroBaseScale = Math.min(rect.width, rect.height) * 0.305;
+      }
+      measure();
+      window.addEventListener('resize', measure);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measure);
+      }
+
+      // ---------- 3D GEOMETRY: OUTER ICOSAHEDRON ----------
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1,  phi, 0], [ 1,  phi, 0], [-1, -phi, 0], [ 1, -phi, 0],
+        [ 0, -1,  phi], [ 0,  1,  phi], [ 0, -1, -phi], [ 0,  1, -phi],
+        [ phi, 0, -1], [ phi, 0,  1], [-phi, 0, -1], [-phi, 0,  1]
+      ];
+      const norm = v => {
+        const l = Math.hypot(v[0], v[1], v[2]);
+        return [v[0] / l, v[1] / l, v[2] / l];
+      };
+      const icoVerts = rawVerts.map(norm);
+
+      const icoEdges = [];
+      const adj = Array.from({ length: icoVerts.length }, () => []);
+      for (let i = 0; i < icoVerts.length; i++) {
+        for (let j = i + 1; j < icoVerts.length; j++) {
+          const d = Math.hypot(
+            icoVerts[i][0] - icoVerts[j][0],
+            icoVerts[i][1] - icoVerts[j][1],
+            icoVerts[i][2] - icoVerts[j][2]
+          );
+          if (d < 1.15) {
+            icoEdges.push([i, j]);
+            adj[i].push(j);
+            adj[j].push(i);
+          }
         }
-        el.appendChild(frag);
+      }
+
+      const icoFaces = [];
+      for (let i = 0; i < icoVerts.length; i++) {
+        for (let j = i + 1; j < icoVerts.length; j++) {
+          if (!adj[i].includes(j)) continue;
+          for (let k = j + 1; k < icoVerts.length; k++) {
+            if (adj[i].includes(k) && adj[j].includes(k)) {
+              icoFaces.push([i, j, k]);
+            }
+          }
+        }
+      }
+
+      // ---------- INNER CORE: OCTAHEDRON ----------
+      const octVerts = [
+        [ 0.56, 0, 0], [-0.56, 0, 0],
+        [0,  0.56, 0], [0, -0.56, 0],
+        [0, 0,  0.56], [0, 0, -0.56]
+      ];
+      const octFaces = [
+        [0, 2, 4], [0, 4, 3], [0, 3, 5], [0, 5, 2],
+        [1, 4, 2], [1, 3, 4], [1, 5, 3], [1, 2, 5]
+      ];
+
+      // ---------- DATA PACKETS ON ICOSAHEDRON EDGES ----------
+      const packets = Array.from({ length: 12 }, (_, idx) => {
+        const edge = icoEdges[idx % icoEdges.length];
+        return {
+          from: edge[0],
+          to: edge[1],
+          t: Math.random(),
+          speed: 0.008 + Math.random() * 0.008
+        };
       });
+
+      // ---------- ORBITAL RINGS ----------
+      function makeRing(radius, segs, tiltX, tiltZ) {
+        const pts = [];
+        for (let i = 0; i < segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const x = Math.cos(a) * radius;
+          const y = 0;
+          const z = Math.sin(a) * radius;
+          const y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
+          const z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+          const x2 = x * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+          const y2 = x * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
+          pts.push([x2, y2, z1]);
+        }
+        return pts;
+      }
+      const ringA = makeRing(1.42, 72, 0.48, 0.25);
+      const ringB = makeRing(1.62, 72, -0.55, -0.35);
+
+      // ---------- SCROLL, ROTATION & INTERACTION ----------
+      let rotX = 0.35, rotY = 0.4;
+      let velX = 0, velY = 0.0045;
+      let coreRot = 0;
+      let dragging = false, lastX = 0, lastY = 0;
+      let hoverX = 0, hoverY = 0;
+
+      // Smoothed scroll state (0 at top, 1 at bottom)
+      let targetScroll = 0;
+      let smoothScroll = 0;
+      let targetHeroFade = 0;
+      let smoothHeroFade = 0;
+
+      function updateScrollTarget() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        targetScroll = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        targetHeroFade = Math.max(0, Math.min(1, window.scrollY / 240));
+        if (caption) {
+          caption.style.opacity = String(Math.max(0, 1 - window.scrollY / 90));
+        }
+      }
+      updateScrollTarget();
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+
+      wrap.addEventListener('pointerdown', e => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
+      });
+      window.addEventListener('pointermove', e => {
+        hoverX = (e.clientX / Math.max(1, vw) - 0.5) * 0.32;
+        hoverY = (e.clientY / Math.max(1, vh) - 0.5) * 0.22;
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        rotY += dx * 0.008;
+        rotX += dy * 0.008;
+        velY = dx * 0.0014;
+        velX = dy * 0.0014;
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointercancel', () => { dragging = false; });
+
+      function rotate(v, rx, ry) {
+        const x1 = v[0] * Math.cos(ry) + v[2] * Math.sin(ry);
+        const z1 = -v[0] * Math.sin(ry) + v[2] * Math.cos(ry);
+        const y2 = v[1] * Math.cos(rx) - z1 * Math.sin(rx);
+        const z2 = v[1] * Math.sin(rx) + z1 * Math.cos(rx);
+        return [x1, y2, z2];
+      }
+
+      const light = norm([0.55, -0.65, 0.85]);
+
+      function project(v, cx, cy, scale, fov) {
+        const persp = fov / (fov - v[2]);
+        return {
+          x: cx + v[0] * scale * persp,
+          y: cy + v[1] * scale * persp,
+          z: v[2],
+          p: persp
+        };
+      }
+
+      function drawRing(ringPts, rx, ry, cx, cy, scale, fov, color, dash, opacityMul) {
+        const projected = ringPts.map(pt => project(rotate(pt, rx, ry), cx, cy, scale, fov));
+        ctx.save();
+        ctx.globalAlpha = opacityMul;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath();
+        for (let i = 0; i < projected.length; i++) {
+          const p = projected[i];
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        const idx = Math.floor((coreRot * 14) % projected.length);
+        const sat = projected[(idx + projected.length) % projected.length];
+        ctx.beginPath();
+        ctx.arc(sat.x, sat.y, 2.8 * sat.p, 0, Math.PI * 2);
+        ctx.fillStyle = '#bae6fd';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, vw, vh);
+
+        // Smoothly damp scroll progress (gives elastic weight when scrolling)
+        const lerpRate = reducedMotion ? 1 : 0.085;
+        smoothScroll += (targetScroll - smoothScroll) * lerpRate;
+        smoothHeroFade += (targetHeroFade - smoothHeroFade) * (reducedMotion ? 1 : 0.14);
+
+        if (!reducedMotion && !dragging) {
+          rotY += velY;
+          rotX += velX;
+          velY += (0.004 - velY) * 0.03;
+          velX *= 0.94;
+          coreRot += 0.01;
+        }
+
+        // Scroll drives zoom-out, gentle recession, rotation, and subtle horizontal drift
+        const heroBlend = Math.min(1, smoothScroll * 2.4); // 0 in hero -> 1 by mid-page
+        const zoom = 1 - smoothScroll * 0.44;              // zooms out smoothly to 56%
+        const fov = 4.2 + smoothScroll * 2.4;              // deeper perspective as it recedes
+        const scale = heroBaseScale * zoom;
+        const opacityMul = 1 - smoothHeroFade * 0.6;       // crisp 1.0 in hero -> calm 0.40 as hero text scrolls past
+
+        // Center smoothly glides from hero stage anchor to viewport center with subtle S-drift
+        const cx = vw / 2 + Math.sin(smoothScroll * Math.PI * 1.4) * Math.min(vw * 0.14, 140) * heroBlend;
+        const cyHero = heroAnchorY - window.scrollY * 0.35;
+        const cyTarget = vh * 0.52;
+        const cy = cyHero * (1 - heroBlend) + cyTarget * heroBlend;
+
+        // Scroll adds direct 3D spin + pitch tilt
+        const scrollRotY = smoothScroll * Math.PI * 2.4;
+        const scrollRotX = smoothScroll * 0.85;
+        const rx = rotX + scrollRotX + hoverY;
+        const ry = rotY + scrollRotY + hoverX;
+
+        // Subtle ambient radial glow centered on the 3D object
+        const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 1.6);
+        grad.addColorStop(0, `rgba(56, 189, 248, ${(0.22 * opacityMul).toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(14, 165, 233, ${(0.06 * opacityMul).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, vw, vh);
+
+        // Orbital rings (widen slightly as you scroll)
+        drawRing(ringA, rx * 0.8, ry * 0.7 + coreRot * 0.25, cx, cy, scale * (1 + smoothScroll * 0.14), fov, 'rgba(56, 189, 248, 0.22)', null, opacityMul);
+        drawRing(ringB, rx * 0.8, -ry * 0.5 - coreRot * 0.18, cx, cy, scale * (1 + smoothScroll * 0.22), fov, 'rgba(148, 163, 184, 0.16)', [4, 6], opacityMul);
+
+        // Outer shell expands slightly relative to core as you scroll down
+        const shellExpand = 1 + smoothScroll * 0.12;
+        const tIco = icoVerts.map(v => {
+          const r = rotate(v, rx, ry);
+          return [r[0] * shellExpand, r[1] * shellExpand, r[2] * shellExpand];
+        });
+        const pIco = tIco.map(v => project(v, cx, cy, scale, fov));
+
+        const tOct = octVerts.map(v => rotate(v, -rx * 0.8 + coreRot * 0.6, -ry * 1.2 - coreRot));
+        const pOct = tOct.map(v => project(v, cx, cy, scale, fov));
+
+        const drawList = [];
+
+        for (const f of icoFaces) {
+          const a = tIco[f[0]], b = tIco[f[1]], c = tIco[f[2]];
+          const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const mX = (a[0] + b[0] + c[0]) / 3;
+          const mY = (a[1] + b[1] + c[1]) / 3;
+          const mZ = (a[2] + b[2] + c[2]) / 3;
+          if (nx * mX + ny * mY + nz * mZ < 0) { nx = -nx; ny = -ny; nz = -nz; }
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+          const diffuse = Math.max(0, nx * light[0] + ny * light[1] + nz * light[2]);
+          drawList.push({
+            kind: 'ico',
+            z: mZ,
+            pts: [pIco[f[0]], pIco[f[1]], pIco[f[2]]],
+            diffuse,
+            front: nz > 0
+          });
+        }
+
+        for (const f of octFaces) {
+          const a = tOct[f[0]], b = tOct[f[1]], c = tOct[f[2]];
+          const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const mX = (a[0] + b[0] + c[0]) / 3;
+          const mY = (a[1] + b[1] + c[1]) / 3;
+          const mZ = (a[2] + b[2] + c[2]) / 3;
+          if (nx * mX + ny * mY + nz * mZ < 0) { nx = -nx; ny = -ny; nz = -nz; }
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+          const diffuse = Math.max(0, nx * light[0] + ny * light[1] + nz * light[2]);
+          drawList.push({
+            kind: 'oct',
+            z: mZ,
+            pts: [pOct[f[0]], pOct[f[1]], pOct[f[2]]],
+            diffuse,
+            front: nz > 0
+          });
+        }
+
+        drawList.sort((a, b) => a.z - b.z);
+
+        ctx.save();
+        ctx.globalAlpha = opacityMul;
+
+        for (const item of drawList) {
+          const [p0, p1, p2] = item.pts;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.closePath();
+
+          if (item.kind === 'oct') {
+            if (!item.front) continue;
+            const shade = Math.round(35 + item.diffuse * 155);
+            const blue = Math.round(135 + item.diffuse * 120);
+            ctx.fillStyle = `rgba(${shade}, ${Math.min(245, shade + 75)}, ${blue}, 0.85)`;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.8)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          } else {
+            const alpha = item.front ? (0.06 + item.diffuse * 0.14) : 0.025;
+            ctx.fillStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+            ctx.fill();
+            ctx.strokeStyle = item.front
+              ? `rgba(125, 211, 252, ${(0.28 + item.diffuse * 0.45).toFixed(3)})`
+              : 'rgba(56, 189, 248, 0.12)';
+            ctx.lineWidth = item.front ? 1.2 : 0.7;
+            ctx.stroke();
+          }
+        }
+
+        for (const p of pIco) {
+          const depthAlpha = Math.max(0.2, Math.min(1, (p.z + 1.3) / 2.2));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.6 * p.p * zoom, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 230, 253, ${depthAlpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        for (const pkt of packets) {
+          if (!reducedMotion) {
+            pkt.t += pkt.speed;
+            if (pkt.t >= 1) {
+              const nextChoices = adj[pkt.to].filter(n => n !== pkt.from);
+              pkt.from = pkt.to;
+              pkt.to = nextChoices[Math.floor(Math.random() * nextChoices.length)];
+              pkt.t = 0;
+            }
+          }
+          const a = tIco[pkt.from], b = tIco[pkt.to];
+          const pos = [
+            a[0] + (b[0] - a[0]) * pkt.t,
+            a[1] + (b[1] - a[1]) * pkt.t,
+            a[2] + (b[2] - a[2]) * pkt.t
+          ];
+          const pp = project(pos, cx, cy, scale, fov);
+          const alpha = Math.max(0.25, Math.min(1, (pp.z + 1.2) / 2));
+          ctx.beginPath();
+          ctx.arc(pp.x, pp.y, 3.2 * pp.p * zoom, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(56, 189, 248, ${(alpha * 0.35).toFixed(3)})`;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(pp.x, pp.y, 1.8 * pp.p * zoom, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 249, 255, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        if (!reducedMotion) requestAnimationFrame(render);
+      }
+
+      render();
     })();
   </script>
 </body>
