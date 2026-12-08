@@ -4,6 +4,7 @@
 
 - Website: https://yargic.cloud/
 - Email: ken@yargic.cloud
+- LinkedIn: https://www.linkedin.com/in/kenan-yargicoglu/
 - GitHub: https://github.yargic.cloud
 - Location: Chicago, IL, United States (Remote)
 
