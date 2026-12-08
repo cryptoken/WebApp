@@ -32,9 +32,6 @@ A Logic App sends each help@ email to Microsoft Decision-1.1 in Azure AI Foundry
 ### Company Skills Portal
 Internal AI skill-sharing portal backend built with SharePoint Lists, Power Automate, and a delegated Microsoft Graph app registration (zero stored secrets), paired with an end-to-end Claude publishing and approval workflow.
 
-### P&L Recalculation Automation
-Production workflow automating recurring P&L recalculations and reconciliation, saving ~18 hours per month in manual finance operations.
-
 ### AgentGate
 AI agent firewall prototype for inspecting, classifying, and gating agent tool calls and inbox workflows before execution.
 
